@@ -1,0 +1,696 @@
+[
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Loans to Customers",
+    "type": "Outcome",
+    "period": "2024-Q1",
+    "value": 8.2,
+    "unit": "€bn"
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Loans to Customers",
+    "type": "Outcome",
+    "period": "2024-Q2",
+    "value": 8.4,
+    "unit": "€bn"
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Loans to Customers",
+    "type": "Outcome",
+    "period": "2024-Q3",
+    "value": 8.6,
+    "unit": "€bn"
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Loans to Customers",
+    "type": "Outcome",
+    "period": "2024-Q4",
+    "value": 8.8,
+    "unit": "€bn"
+  },
+  {
+    "segment": "Finance",
+    "market": "EE",
+    "metric": "Loans to Customers",
+    "type": "Outcome",
+    "period": "2024-Q4",
+    "value": 4.2,
+    "unit": "€bn"
+  },
+  {
+    "segment": "Finance",
+    "market": "LV",
+    "metric": "Loans to Customers",
+    "type": "Outcome",
+    "period": "2024-Q4",
+    "value": 2.8,
+    "unit": "€bn"
+  },
+  {
+    "segment": "Finance",
+    "market": "LT",
+    "metric": "Loans to Customers",
+    "type": "Outcome",
+    "period": "2024-Q4",
+    "value": 1.8,
+    "unit": "€bn"
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Customer Deposits",
+    "type": "Outcome",
+    "period": "2024-Q1",
+    "value": 9.1,
+    "unit": "€bn"
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Customer Deposits",
+    "type": "Outcome",
+    "period": "2024-Q2",
+    "value": 9.3,
+    "unit": "€bn"
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Customer Deposits",
+    "type": "Outcome",
+    "period": "2024-Q3",
+    "value": 9.5,
+    "unit": "€bn"
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Customer Deposits",
+    "type": "Outcome",
+    "period": "2024-Q4",
+    "value": 9.8,
+    "unit": "€bn"
+  },
+  {
+    "segment": "Finance",
+    "market": "EE",
+    "metric": "Customer Deposits",
+    "type": "Outcome",
+    "period": "2024-Q4",
+    "value": 4.9,
+    "unit": "€bn"
+  },
+  {
+    "segment": "Finance",
+    "market": "LV",
+    "metric": "Customer Deposits",
+    "type": "Outcome",
+    "period": "2024-Q4",
+    "value": 3.1,
+    "unit": "€bn"
+  },
+  {
+    "segment": "Finance",
+    "market": "LT",
+    "metric": "Customer Deposits",
+    "type": "Outcome",
+    "period": "2024-Q4",
+    "value": 1.8,
+    "unit": "€bn"
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Liquidity Coverage Ratio",
+    "type": "Outcome",
+    "period": "2024-Q1",
+    "value": 165,
+    "unit": "%",
+    "target": 150
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Liquidity Coverage Ratio",
+    "type": "Outcome",
+    "period": "2024-Q2",
+    "value": 168,
+    "unit": "%",
+    "target": 150
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Liquidity Coverage Ratio",
+    "type": "Outcome",
+    "period": "2024-Q3",
+    "value": 172,
+    "unit": "%",
+    "target": 150
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Liquidity Coverage Ratio",
+    "type": "Outcome",
+    "period": "2024-Q4",
+    "value": 175,
+    "unit": "%",
+    "target": 150,
+    "note": "Regulatory minimum is 100%; internal target is 150%"
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Common Equity Tier 1 Ratio",
+    "type": "Outcome",
+    "period": "2024-Q1",
+    "value": 19.2,
+    "unit": "%",
+    "target": 18
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Common Equity Tier 1 Ratio",
+    "type": "Outcome",
+    "period": "2024-Q2",
+    "value": 19.5,
+    "unit": "%",
+    "target": 18
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Common Equity Tier 1 Ratio",
+    "type": "Outcome",
+    "period": "2024-Q3",
+    "value": 19.8,
+    "unit": "%",
+    "target": 18
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Common Equity Tier 1 Ratio",
+    "type": "Outcome",
+    "period": "2024-Q4",
+    "value": 20.1,
+    "unit": "%",
+    "target": 18,
+    "note": "Well above regulatory requirement"
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Return on Equity",
+    "type": "Outcome",
+    "period": "2024-Q1",
+    "value": 12.5,
+    "unit": "%"
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Return on Equity",
+    "type": "Outcome",
+    "period": "2024-Q2",
+    "value": 13.2,
+    "unit": "%"
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Return on Equity",
+    "type": "Outcome",
+    "period": "2024-Q3",
+    "value": 13.8,
+    "unit": "%"
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Return on Equity",
+    "type": "Outcome",
+    "period": "2024-Q4",
+    "value": 14.2,
+    "unit": "%"
+  },
+  {
+    "segment": "Risk",
+    "market": "Baltic",
+    "metric": "Non-performing Loans / Stage 3",
+    "type": "Outcome",
+    "period": "2024-Q1",
+    "value": 2.8,
+    "unit": "%",
+    "target": 2.0
+  },
+  {
+    "segment": "Risk",
+    "market": "Baltic",
+    "metric": "Non-performing Loans / Stage 3",
+    "type": "Outcome",
+    "period": "2024-Q2",
+    "value": 2.5,
+    "unit": "%",
+    "target": 2.0
+  },
+  {
+    "segment": "Risk",
+    "market": "Baltic",
+    "metric": "Non-performing Loans / Stage 3",
+    "type": "Outcome",
+    "period": "2024-Q3",
+    "value": 2.2,
+    "unit": "%",
+    "target": 2.0
+  },
+  {
+    "segment": "Risk",
+    "market": "Baltic",
+    "metric": "Non-performing Loans / Stage 3",
+    "type": "Outcome",
+    "period": "2024-Q4",
+    "value": 1.9,
+    "unit": "%",
+    "target": 2.0,
+    "note": "Below target threshold"
+  },
+  {
+    "segment": "Risk",
+    "market": "EE",
+    "metric": "Non-performing Loans / Stage 3",
+    "type": "Outcome",
+    "period": "2024-Q4",
+    "value": 1.7,
+    "unit": "%",
+    "target": 2.0
+  },
+  {
+    "segment": "Risk",
+    "market": "LV",
+    "metric": "Non-performing Loans / Stage 3",
+    "type": "Outcome",
+    "period": "2024-Q4",
+    "value": 2.1,
+    "unit": "%",
+    "target": 2.0
+  },
+  {
+    "segment": "Risk",
+    "market": "LT",
+    "metric": "Non-performing Loans / Stage 3",
+    "type": "Outcome",
+    "period": "2024-Q4",
+    "value": 2.3,
+    "unit": "%",
+    "target": 2.0
+  },
+  {
+    "segment": "Retail",
+    "market": "Baltic",
+    "metric": "New Mortgage Sales Year-over-Year",
+    "type": "Input",
+    "period": "2024-Q1",
+    "value": 8.5,
+    "unit": "%"
+  },
+  {
+    "segment": "Retail",
+    "market": "Baltic",
+    "metric": "New Mortgage Sales Year-over-Year",
+    "type": "Input",
+    "period": "2024-Q2",
+    "value": 10.2,
+    "unit": "%"
+  },
+  {
+    "segment": "Retail",
+    "market": "Baltic",
+    "metric": "New Mortgage Sales Year-over-Year",
+    "type": "Input",
+    "period": "2024-Q3",
+    "value": 12.5,
+    "unit": "%"
+  },
+  {
+    "segment": "Retail",
+    "market": "Baltic",
+    "metric": "New Mortgage Sales Year-over-Year",
+    "type": "Input",
+    "period": "2024-Q4",
+    "value": 15.3,
+    "unit": "%"
+  },
+  {
+    "segment": "Retail",
+    "market": "EE",
+    "metric": "New Mortgage Sales Year-over-Year",
+    "type": "Input",
+    "period": "2024-Q4",
+    "value": 18.2,
+    "unit": "%"
+  },
+  {
+    "segment": "Retail",
+    "market": "LV",
+    "metric": "New Mortgage Sales Year-over-Year",
+    "type": "Input",
+    "period": "2024-Q4",
+    "value": 13.1,
+    "unit": "%"
+  },
+  {
+    "segment": "Retail",
+    "market": "LT",
+    "metric": "New Mortgage Sales Year-over-Year",
+    "type": "Input",
+    "period": "2024-Q4",
+    "value": 14.5,
+    "unit": "%"
+  },
+  {
+    "segment": "Retail",
+    "market": "Baltic",
+    "metric": "Retail Deposits Year-over-Year",
+    "type": "Input",
+    "period": "2024-Q1",
+    "value": 5.2,
+    "unit": "%"
+  },
+  {
+    "segment": "Retail",
+    "market": "Baltic",
+    "metric": "Retail Deposits Year-over-Year",
+    "type": "Input",
+    "period": "2024-Q2",
+    "value": 6.1,
+    "unit": "%"
+  },
+  {
+    "segment": "Retail",
+    "market": "Baltic",
+    "metric": "Retail Deposits Year-over-Year",
+    "type": "Input",
+    "period": "2024-Q3",
+    "value": 6.8,
+    "unit": "%"
+  },
+  {
+    "segment": "Retail",
+    "market": "Baltic",
+    "metric": "Retail Deposits Year-over-Year",
+    "type": "Input",
+    "period": "2024-Q4",
+    "value": 7.5,
+    "unit": "%"
+  },
+  {
+    "segment": "Retail",
+    "market": "EE",
+    "metric": "Retail Deposits Year-over-Year",
+    "type": "Input",
+    "period": "2024-Q4",
+    "value": 8.2,
+    "unit": "%"
+  },
+  {
+    "segment": "Retail",
+    "market": "LV",
+    "metric": "Retail Deposits Year-over-Year",
+    "type": "Input",
+    "period": "2024-Q4",
+    "value": 6.9,
+    "unit": "%"
+  },
+  {
+    "segment": "Retail",
+    "market": "LT",
+    "metric": "Retail Deposits Year-over-Year",
+    "type": "Input",
+    "period": "2024-Q4",
+    "value": 7.1,
+    "unit": "%"
+  },
+  {
+    "segment": "Corporate",
+    "market": "Baltic",
+    "metric": "Fee and Commission Income",
+    "type": "Input",
+    "period": "2024-Q1",
+    "value": 45.2,
+    "unit": "€m"
+  },
+  {
+    "segment": "Corporate",
+    "market": "Baltic",
+    "metric": "Fee and Commission Income",
+    "type": "Input",
+    "period": "2024-Q2",
+    "value": 48.5,
+    "unit": "€m"
+  },
+  {
+    "segment": "Corporate",
+    "market": "Baltic",
+    "metric": "Fee and Commission Income",
+    "type": "Input",
+    "period": "2024-Q3",
+    "value": 51.2,
+    "unit": "€m"
+  },
+  {
+    "segment": "Corporate",
+    "market": "Baltic",
+    "metric": "Fee and Commission Income",
+    "type": "Input",
+    "period": "2024-Q4",
+    "value": 53.8,
+    "unit": "€m"
+  },
+  {
+    "segment": "Corporate",
+    "market": "EE",
+    "metric": "Fee and Commission Income",
+    "type": "Input",
+    "period": "2024-Q4",
+    "value": 28.5,
+    "unit": "€m"
+  },
+  {
+    "segment": "Corporate",
+    "market": "LV",
+    "metric": "Fee and Commission Income",
+    "type": "Input",
+    "period": "2024-Q4",
+    "value": 15.2,
+    "unit": "€m"
+  },
+  {
+    "segment": "Corporate",
+    "market": "LT",
+    "metric": "Fee and Commission Income",
+    "type": "Input",
+    "period": "2024-Q4",
+    "value": 10.1,
+    "unit": "€m"
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Operating Expenses Delta",
+    "type": "Input",
+    "period": "2024-Q1",
+    "value": -2.5,
+    "unit": "€m"
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Operating Expenses Delta",
+    "type": "Input",
+    "period": "2024-Q2",
+    "value": -3.2,
+    "unit": "€m"
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Operating Expenses Delta",
+    "type": "Input",
+    "period": "2024-Q3",
+    "value": -4.1,
+    "unit": "€m"
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Operating Expenses Delta",
+    "type": "Input",
+    "period": "2024-Q4",
+    "value": -5.8,
+    "unit": "€m"
+  },
+  {
+    "segment": "Finance",
+    "market": "EE",
+    "metric": "Operating Expenses Delta",
+    "type": "Input",
+    "period": "2024-Q4",
+    "value": -3.2,
+    "unit": "€m"
+  },
+  {
+    "segment": "Finance",
+    "market": "LV",
+    "metric": "Operating Expenses Delta",
+    "type": "Input",
+    "period": "2024-Q4",
+    "value": -1.5,
+    "unit": "€m"
+  },
+  {
+    "segment": "Finance",
+    "market": "LT",
+    "metric": "Operating Expenses Delta",
+    "type": "Input",
+    "period": "2024-Q4",
+    "value": -1.1,
+    "unit": "€m"
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Information Technology Expense Delta",
+    "type": "Input",
+    "period": "2024-Q1",
+    "value": -0.8,
+    "unit": "€m"
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Information Technology Expense Delta",
+    "type": "Input",
+    "period": "2024-Q2",
+    "value": -1.2,
+    "unit": "€m"
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Information Technology Expense Delta",
+    "type": "Input",
+    "period": "2024-Q3",
+    "value": -1.5,
+    "unit": "€m"
+  },
+  {
+    "segment": "Finance",
+    "market": "Baltic",
+    "metric": "Information Technology Expense Delta",
+    "type": "Input",
+    "period": "2024-Q4",
+    "value": -2.1,
+    "unit": "€m"
+  },
+  {
+    "segment": "Finance",
+    "market": "EE",
+    "metric": "Information Technology Expense Delta",
+    "type": "Input",
+    "period": "2024-Q4",
+    "value": -1.1,
+    "unit": "€m"
+  },
+  {
+    "segment": "Finance",
+    "market": "LV",
+    "metric": "Information Technology Expense Delta",
+    "type": "Input",
+    "period": "2024-Q4",
+    "value": -0.6,
+    "unit": "€m"
+  },
+  {
+    "segment": "Finance",
+    "market": "LT",
+    "metric": "Information Technology Expense Delta",
+    "type": "Input",
+    "period": "2024-Q4",
+    "value": -0.4,
+    "unit": "€m"
+  },
+  {
+    "segment": "Risk",
+    "market": "Baltic",
+    "metric": "Gross Stage 3",
+    "type": "Input",
+    "period": "2024-Q1",
+    "value": 185.5,
+    "unit": "€m"
+  },
+  {
+    "segment": "Risk",
+    "market": "Baltic",
+    "metric": "Gross Stage 3",
+    "type": "Input",
+    "period": "2024-Q2",
+    "value": 178.2,
+    "unit": "€m"
+  },
+  {
+    "segment": "Risk",
+    "market": "Baltic",
+    "metric": "Gross Stage 3",
+    "type": "Input",
+    "period": "2024-Q3",
+    "value": 172.8,
+    "unit": "€m"
+  },
+  {
+    "segment": "Risk",
+    "market": "Baltic",
+    "metric": "Gross Stage 3",
+    "type": "Input",
+    "period": "2024-Q4",
+    "value": 165.3,
+    "unit": "€m"
+  },
+  {
+    "segment": "Risk",
+    "market": "EE",
+    "metric": "Gross Stage 3",
+    "type": "Input",
+    "period": "2024-Q4",
+    "value": 72.5,
+    "unit": "€m"
+  },
+  {
+    "segment": "Risk",
+    "market": "LV",
+    "metric": "Gross Stage 3",
+    "type": "Input",
+    "period": "2024-Q4",
+    "value": 58.2,
+    "unit": "€m"
+  },
+  {
+    "segment": "Risk",
+    "market": "LT",
+    "metric": "Gross Stage 3",
+    "type": "Input",
+    "period": "2024-Q4",
+    "value": 34.6,
+    "unit": "€m"
+  }
+]
+
