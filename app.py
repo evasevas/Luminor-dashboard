@@ -732,6 +732,30 @@ def render_kpi_card(
             (data['metric'] == metric_name) & 
             (data['market'] == market)
         ].copy()
+        
+        # Aggregate across divisions when "All" is selected
+        # Group by period and take the mean of values from different divisions
+        if len(filtered) > 0:
+            # Keep other columns from first row
+            agg_data = []
+            for period in filtered['period'].unique():
+                period_data = filtered[filtered['period'] == period]
+                
+                # Aggregate the values (mean for multiple divisions)
+                agg_row = {
+                    'metric': metric_name,
+                    'segment': 'All',
+                    'market': market,
+                    'period': period,
+                    'value': period_data['value'].mean(),  # Average across divisions
+                    'unit': period_data['unit'].iloc[0],
+                    'target': period_data['target'].iloc[0] if 'target' in period_data.columns and pd.notna(period_data['target'].iloc[0]) else None,
+                    'Category': period_data['Category'].iloc[0] if 'Category' in period_data.columns else None,
+                    'type': period_data['type'].iloc[0] if 'type' in period_data.columns else None
+                }
+                agg_data.append(agg_row)
+            
+            filtered = pd.DataFrame(agg_data)
     else:
         filtered = data[
             (data['metric'] == metric_name) & 
