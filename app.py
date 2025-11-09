@@ -757,28 +757,53 @@ def render_kpi_card(
         header_html += '</div>'
         st.markdown(header_html, unsafe_allow_html=True)
         
-        # Display hero value
-        st.markdown(f'<div class="kpi-value-section"><span class="kpi-value">{formatted_val}</span><span class="kpi-unit">{formatted_unit}</span></div>', unsafe_allow_html=True)
-        
-        # Display delta chips with arrows
-        delta_chips_display = []
-        if len(filtered) >= 2:
+        # Display hero value with inline growth chip for absolute metrics (€bn, €m)
+        if unit in ['€bn', '€m'] and len(filtered) >= 2:
+            # Calculate growth from absolute values
             previous = filtered.iloc[-2]
-            _, delta_str, arrow, delta_class = calculate_delta(value, previous['value'], is_percentage)
-            chip_color = "#E6F4EF" if "positive" in delta_class else "#FDEEF0" if "negative" in delta_class else "#E5E1EB"
-            chip_text_color = "#007A4D" if "positive" in delta_class else "#C73B3B" if "negative" in delta_class else "#5C2D91"
-            chip_border = "#007A4D" if "positive" in delta_class else "#C73B3B" if "negative" in delta_class else "#8E65A9"
-            delta_chips_display.append(f'<span style="background: {chip_color}; color: {chip_text_color}; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-right: 8px; border: 1px solid {chip_border}; display: inline-flex; align-items: center; gap: 4px;"><span>{arrow}</span><span>{delta_str} QoQ</span></span>')
-        
-        if target:
-            _, target_delta_str, arrow, target_class = calculate_target_delta(value, target, is_percentage, lower_is_better)
-            chip_color = "#E6F4EF" if "above-target" in target_class else "#FDEEF0"
-            chip_text_color = "#007A4D" if "above-target" in target_class else "#C73B3B"
-            chip_border = "#007A4D" if "above-target" in target_class else "#C73B3B"
-            delta_chips_display.append(f'<span style="background: {chip_color}; color: {chip_text_color}; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; border: 1px solid {chip_border};">{target_delta_str}</span>')
-        
-        if delta_chips_display:
-            st.markdown(f'<div style="margin-bottom: 16px;">{"".join(delta_chips_display)}</div>', unsafe_allow_html=True)
+            prev_val = previous['value']
+            growth = ((value - prev_val) / prev_val) * 100 if prev_val else None
+            
+            if growth is not None:
+                sign = "+" if growth >= 0 else ""
+                chip_color = "#007A4D" if growth >= 0 else "#C73B3B"
+                chip_bg = "#E6F4EF" if growth >= 0 else "#FDEEF0"
+                arrow = "↑" if growth > 0 else "↓" if growth < 0 else "→"
+                
+                st.markdown(
+                    f'<div class="kpi-value-section">'
+                    f'<span class="kpi-value">{formatted_val}</span>'
+                    f'<span class="kpi-unit">{formatted_unit}</span>'
+                    f'<span style="background: {chip_bg}; color: {chip_color}; padding: 4px 10px; border-radius: 12px; font-size: 13px; font-weight: 700; margin-left: 12px; border: 1px solid {chip_color};">'
+                    f'{arrow} {sign}{abs(growth):.1f}% QoQ</span>'
+                    f'</div>', 
+                    unsafe_allow_html=True
+                )
+            else:
+                st.markdown(f'<div class="kpi-value-section"><span class="kpi-value">{formatted_val}</span><span class="kpi-unit">{formatted_unit}</span></div>', unsafe_allow_html=True)
+        else:
+            # Regular display for percentage metrics
+            st.markdown(f'<div class="kpi-value-section"><span class="kpi-value">{formatted_val}</span><span class="kpi-unit">{formatted_unit}</span></div>', unsafe_allow_html=True)
+            
+            # Display delta chips with arrows (only for % metrics)
+            delta_chips_display = []
+            if len(filtered) >= 2:
+                previous = filtered.iloc[-2]
+                _, delta_str, arrow, delta_class = calculate_delta(value, previous['value'], is_percentage)
+                chip_color = "#E6F4EF" if "positive" in delta_class else "#FDEEF0" if "negative" in delta_class else "#E5E1EB"
+                chip_text_color = "#007A4D" if "positive" in delta_class else "#C73B3B" if "negative" in delta_class else "#5C2D91"
+                chip_border = "#007A4D" if "positive" in delta_class else "#C73B3B" if "negative" in delta_class else "#8E65A9"
+                delta_chips_display.append(f'<span style="background: {chip_color}; color: {chip_text_color}; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-right: 8px; border: 1px solid {chip_border}; display: inline-flex; align-items: center; gap: 4px;"><span>{arrow}</span><span>{delta_str} QoQ</span></span>')
+            
+            if target:
+                _, target_delta_str, arrow, target_class = calculate_target_delta(value, target, is_percentage, lower_is_better)
+                chip_color = "#E6F4EF" if "above-target" in target_class else "#FDEEF0"
+                chip_text_color = "#007A4D" if "above-target" in target_class else "#C73B3B"
+                chip_border = "#007A4D" if "above-target" in target_class else "#C73B3B"
+                delta_chips_display.append(f'<span style="background: {chip_color}; color: {chip_text_color}; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; border: 1px solid {chip_border};">{target_delta_str}</span>')
+            
+            if delta_chips_display:
+                st.markdown(f'<div style="margin-bottom: 16px;">{"".join(delta_chips_display)}</div>', unsafe_allow_html=True)
         
         # Display sparklines - main Group total + individual markets
         if len(filtered) >= 2:
@@ -967,7 +992,20 @@ def get_metrics_by_category(
     categories = {}
     for category in filtered['Category'].unique():
         if pd.notna(category):
-            metrics = filtered[filtered['Category'] == category]['metric'].unique().tolist()
+            all_metrics = filtered[filtered['Category'] == category]['metric'].unique().tolist()
+            
+            # Filter out redundant growth % metrics if we have the absolute value version
+            metrics = []
+            for metric in all_metrics:
+                # Check if this is a growth % metric that has a corresponding absolute metric
+                if metric in ['Loans to Customers (%)', 'Deposits from Customers (%)', 'Fee Income Growth (%)']:
+                    # Check if the absolute version exists
+                    abs_metric = metric.replace(' (%)', ' (€bn)').replace(' Growth (%)', ' (€m)')
+                    if abs_metric in all_metrics:
+                        # Skip the % version, we'll show growth inline with absolute value
+                        continue
+                metrics.append(metric)
+            
             if metrics:
                 categories[category] = metrics
     
