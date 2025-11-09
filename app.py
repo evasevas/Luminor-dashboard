@@ -893,7 +893,7 @@ def render_kpi_card(
             chip_color = "#E6F4EF" if "above-target" in target_class else "#FDEEF0"
             chip_text_color = "#007A4D" if "above-target" in target_class else "#C73B3B"
             chip_border = "#007A4D" if "above-target" in target_class else "#C73B3B"
-            delta_chips_display.append(f'<span style="background: {chip_color}; color: {chip_text_color}; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; border: 1px solid {chip_border};">{target_delta_str}</span>')
+            delta_chips_display.append(f'<span style="background: {chip_color}; color: {chip_text_color}; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; border: 1px solid {chip_border};">{target_delta_str} vs 2024 EY baseline</span>')
         
         if delta_chips_display:
             st.markdown(f'<div style="margin-bottom: 16px;">{"".join(delta_chips_display)}</div>', unsafe_allow_html=True)
