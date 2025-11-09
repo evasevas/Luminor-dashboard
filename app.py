@@ -801,13 +801,24 @@ def render_kpi_card(
         # Try to fetch net numbers (€bn or €m) for percentage metrics
         net_value_str = None
         if is_percentage and unit == "%":
-            # Look for corresponding €bn or €m metric
+            # Extract base metric name (remove unit suffix like "(%)") 
+            import re
+            base_metric = re.sub(r'\s*\([^)]*\)\s*$', '', metric_name).strip()
+            
+            # Look for corresponding €bn or €m metric with same base name
+            # Try both possible patterns: "Base (€bn)" and "Base Growth (€bn)"
+            possible_net_metrics = [
+                f"{base_metric} (€bn)",
+                f"{base_metric} (€m)",
+                base_metric.replace(" Growth", "") + " (€bn)",
+                base_metric.replace(" Growth", "") + " (€m)"
+            ]
+            
             net_data = None
             if segment == "All":
                 net_data = data[
-                    (data['metric'] == metric_name) & 
-                    (data['market'] == market) &
-                    (data['unit'].isin(['€bn', '€m']))
+                    (data['metric'].isin(possible_net_metrics)) & 
+                    (data['market'] == market)
                 ].copy()
                 
                 # Aggregate if multiple divisions
@@ -821,10 +832,9 @@ def render_kpi_card(
                         net_value_str = f"{net_formatted}{net_unit_formatted}"
             else:
                 net_data = data[
-                    (data['metric'] == metric_name) & 
+                    (data['metric'].isin(possible_net_metrics)) & 
                     (data['segment'] == segment) &
-                    (data['market'] == market) &
-                    (data['unit'].isin(['€bn', '€m']))
+                    (data['market'] == market)
                 ]
                 
                 if not net_data.empty:
