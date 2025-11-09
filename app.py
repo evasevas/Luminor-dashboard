@@ -511,7 +511,7 @@ def create_sparkline(values: List[float], periods: List[str], target: Optional[f
                     gridColor='#E5E1EB',
                     gridOpacity=0.3,
                     format='.1f',
-                    labelExpr="format(datum.value, '.1f') + '%'" if unit == '%' else None
+                    **({'labelExpr': "format(datum.value, '.1f') + '%'"} if unit == '%' else {})
                 ),
                 scale=alt.Scale(domain=[y_min, y_max])),
         tooltip=[
