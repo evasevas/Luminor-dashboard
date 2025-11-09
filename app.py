@@ -502,7 +502,16 @@ def create_sparkline(values: List[float], periods: List[str], target: Optional[f
         ),
         interpolate='monotone'  # Smooth curve
     ).encode(
-        x=alt.X('index:Q', axis=None, scale=alt.Scale(domain=[-0.5, len(values)-0.5])),
+        x=alt.X('period:N', 
+                axis=alt.Axis(
+                    title=None,
+                    labelColor='#8E65A9',
+                    labelFontSize=9,
+                    labelAngle=-45,
+                    labelPadding=5,
+                    tickColor='#E5E1EB',
+                    tickSize=3
+                )),
         y=alt.Y('value:Q', 
                 axis=alt.Axis(
                     title=None,
@@ -535,7 +544,7 @@ def create_sparkline(values: List[float], periods: List[str], target: Optional[f
         interpolate='monotone',
         opacity=0.3
     ).encode(
-        x=alt.X('index:Q', axis=None),
+        x=alt.X('period:N', axis=None),
         y=alt.Y('value:Q', axis=None)
     )
     
@@ -546,7 +555,7 @@ def create_sparkline(values: List[float], periods: List[str], target: Optional[f
         filled=True,
         opacity=0.2
     ).encode(
-        x=alt.X('index:Q', axis=None),
+        x=alt.X('period:N', axis=None),
         y=alt.Y('value:Q', axis=None)
     )
     
@@ -557,7 +566,7 @@ def create_sparkline(values: List[float], periods: List[str], target: Optional[f
         stroke='white',
         strokeWidth=2
     ).encode(
-        x=alt.X('index:Q', axis=None),
+        x=alt.X('period:N', axis=None),
         y=alt.Y('value:Q', axis=None)
     )
     
@@ -572,7 +581,7 @@ def create_sparkline(values: List[float], periods: List[str], target: Optional[f
             fontSize=10,
             fontWeight=700
         ).encode(
-            x=alt.X('index:Q', axis=None),
+            x=alt.X('period:N', axis=None),
             y=alt.Y('value:Q', axis=None),
             text=alt.Text('value:Q', format='.1f')
         )
