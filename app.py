@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import List, Dict, Any, Optional, Tuple
 import altair as alt
 from datetime import datetime
+from kpi_components import combined_bar_line
 
 # Page configuration
 st.set_page_config(
@@ -18,6 +19,15 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="collapsed"
 )
+
+# Metric units mapping
+METRIC_UNITS = {
+    "Loans to Customers (€bn)": "€bn",
+    "Deposits from Customers (€bn)": "€bn",
+    "Fee Income (€m)": "€m",
+    "Net Fee and Commission Income (€m)": "€m",
+    # Fallback to % for others
+}
 
 # Custom CSS with Luminor brand identity
 st.markdown("""
@@ -837,15 +847,38 @@ def render_kpi_card(
             ].sort_values('period')
             
             if not baltic_data.empty and len(baltic_data) >= 2:
-                values = baltic_data['value'].tolist()
-                periods = baltic_data['period'].tolist()
-                sparkline_fig = create_sparkline(
-                    values, periods, target, lower_is_better, 
-                    formatted_unit if formatted_unit else unit, 
-                    metric_name, height=80, show_label=True
-                )
-                st.altair_chart(sparkline_fig, use_container_width=True, 
-                               key=f"{metric_name}_Baltic_{segment}")
+                # For €bn and €m metrics, use combined bar+line chart
+                if unit in ['€bn', '€m']:
+                    # Get growth basis from session state
+                    growth_basis = st.session_state.get("growth_basis", "QoQ")
+                    
+                    # Prepare dataframe with datetime period
+                    chart_data = baltic_data.copy()
+                    chart_data['period'] = pd.to_datetime(chart_data['period'])
+                    
+                    # Take last 12 months for better visibility
+                    chart_data = chart_data.tail(12)
+                    
+                    combined_chart = combined_bar_line(
+                        df_metric=chart_data,
+                        value_col=metric_name,
+                        unit_value=unit,
+                        growth_basis=growth_basis,
+                        target_value=float(target) if target and pd.notna(target) else None
+                    )
+                    st.altair_chart(combined_chart, use_container_width=True, 
+                                   key=f"{metric_name}_Baltic_{segment}_combined")
+                else:
+                    # For % metrics, use regular sparkline
+                    values = baltic_data['value'].tolist()
+                    periods = baltic_data['period'].tolist()
+                    sparkline_fig = create_sparkline(
+                        values, periods, target, lower_is_better, 
+                        formatted_unit if formatted_unit else unit, 
+                        metric_name, height=80, show_label=True
+                    )
+                    st.altair_chart(sparkline_fig, use_container_width=True, 
+                                   key=f"{metric_name}_Baltic_{segment}")
                 
                 # Market breakdown section
                 st.markdown('<div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #E5E1EB;"><div style="font-size: 11px; color: #8E65A9; font-weight: 600; margin-bottom: 8px;">MARKET BREAKDOWN</div></div>', unsafe_allow_html=True)
@@ -1107,7 +1140,7 @@ def main():
         return
     
     # Filters row
-    c1, c2, c3 = st.columns([1, 1, 0.3])
+    c1, c2, c3, c4 = st.columns([1, 1, 0.6, 0.3])
     
     with c1:
         segment = c1.selectbox(
@@ -1126,7 +1159,16 @@ def main():
         )
     
     with c3:
-        if c3.button("↺ Refresh", use_container_width=True):
+        growth_basis = c3.radio(
+            "Growth Basis",
+            ["QoQ", "MoM"],
+            horizontal=True,
+            index=0,
+            key="growth_basis"
+        )
+    
+    with c4:
+        if c4.button("↺ Refresh", use_container_width=True):
             st.rerun()
     
     market = "Baltic"  # Always use Baltic for main display
