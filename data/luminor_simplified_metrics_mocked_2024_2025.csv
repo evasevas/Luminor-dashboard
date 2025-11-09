@@ -39,6 +39,10 @@ Growth & Customer Focus,Outcome,Fee Income Growth (%),Corporate,Estonia,%,10.0,1
 Growth & Customer Focus,Outcome,Fee Income Growth (%),Corporate,Group total,%,10.0,1.93,1.79,2.19,1.59,1.59,1.64,1.33,1.65,1.6,1.79,1.82,2.13,1.95,1.64,1.58,1.85,1.49,2.12,1.99,1.66,1.41,2.03,1.73,2.0
 Growth & Customer Focus,Outcome,Fee Income Growth (%),Corporate,Latvia,%,10.0,1.2,1.15,1.63,1.56,1.52,1.52,1.39,1.22,1.41,1.26,1.59,1.37,1.23,1.33,1.48,1.28,1.23,1.45,1.45,1.3,1.3,1.44,1.11,1.12
 Growth & Customer Focus,Outcome,Fee Income Growth (%),Corporate,Lithuania,%,10.0,1.99,2.4,1.72,2.44,2.07,2.12,1.99,2.12,2.38,2.28,2.22,2.14,1.84,1.96,2.06,2.22,2.14,2.32,2.22,2.14,2.58,2.21,2.04,2.5
+Growth & Customer Focus,Outcome,Loans to Customers (%),Corporate,Estonia,%,5.0,1.26,1.28,1.43,1.3,1.38,0.93,1.15,1.62,1.33,1.0,1.12,1.14,1.36,1.25,1.2,1.34,1.43,1.28,1.22,1.25,1.4,1.33,1.49,1.1
+Growth & Customer Focus,Outcome,Loans to Customers (%),Corporate,Group total,%,5.0,0.97,1.06,1.04,1.15,0.99,1.28,0.94,1.53,1.11,0.82,0.77,1.08,0.94,1.13,1.08,0.97,0.82,0.69,0.9,1.16,1.03,0.74,1.02,1.07
+Growth & Customer Focus,Outcome,Loans to Customers (%),Corporate,Latvia,%,5.0,2.18,1.84,2.3,1.74,2.14,2.46,1.83,1.91,2.04,1.92,1.71,2.04,1.81,2.12,1.84,2.33,1.87,1.96,2.19,1.78,2.07,2.28,1.7,2.06
+Growth & Customer Focus,Outcome,Loans to Customers (%),Corporate,Lithuania,%,5.0,0.4,0.92,0.95,0.51,0.81,0.93,0.73,0.86,0.72,0.44,0.9,0.95,0.83,0.5,0.54,0.46,0.84,0.94,0.77,0.87,0.51,0.72,0.41,0.53
 Growth & Customer Focus,Outcome,Loans to Customers (%),Retail,Estonia,%,5.0,1.03,1.31,1.3,1.45,1.13,1.14,1.13,1.06,0.73,1.44,1.41,0.94,1.16,1.1,1.11,0.82,1.12,1.37,1.76,1.33,1.27,1.15,1.13,1.44
 Growth & Customer Focus,Outcome,Loans to Customers (%),Retail,Group total,%,5.0,0.73,0.66,0.73,0.32,0.67,0.79,1.01,0.61,0.55,0.62,0.9,0.78,0.61,0.82,0.74,0.91,0.58,0.65,0.64,0.42,0.78,0.77,0.72,0.67
 Growth & Customer Focus,Outcome,Loans to Customers (%),Retail,Latvia,%,5.0,0.58,1.07,0.69,0.48,0.86,0.45,0.74,0.3,0.43,0.73,0.84,0.73,0.67,0.64,0.4,0.55,0.6,0.91,0.76,0.34,0.76,0.62,0.56,0.82
@@ -55,6 +59,10 @@ Risk & Capital Strength,Outcome,Common Equity Tier 1 Ratio (%),Finance,Estonia,%
 Risk & Capital Strength,Outcome,Common Equity Tier 1 Ratio (%),Finance,Group total,%,18.0,1.89,1.94,1.83,1.7,1.81,1.63,2.01,1.77,2.07,1.53,2.1,2.25,1.4,2.11,2.37,1.64,2.5,2.13,1.79,1.98,2.17,2.02,2.16,1.72
 Risk & Capital Strength,Outcome,Common Equity Tier 1 Ratio (%),Finance,Latvia,%,18.0,1.82,2.1,1.52,2.13,1.99,2.17,2.07,2.41,2.04,1.87,2.04,2.16,2.01,2.01,1.79,1.8,1.58,2.52,1.63,1.79,1.78,2.27,1.91,2.37
 Risk & Capital Strength,Outcome,Common Equity Tier 1 Ratio (%),Finance,Lithuania,%,18.0,1.8,2.08,1.75,2.64,1.64,2.09,2.19,2.12,1.94,1.96,2.01,1.96,2.29,2.66,1.83,1.59,1.97,2.77,1.76,2.49,2.5,1.83,2.17,2.49
+Risk & Capital Strength,Outcome,Non-performing Loans (%),Corporate,Estonia,%,2.0,1.86,1.27,1.52,2.23,2.24,2.13,1.71,1.99,2.0,1.65,2.45,2.26,1.93,2.01,2.06,1.39,1.93,1.8,1.7,1.92,2.54,2.19,1.83,2.17
+Risk & Capital Strength,Outcome,Non-performing Loans (%),Corporate,Group total,%,2.0,2.44,2.41,1.81,2.12,2.15,2.08,1.83,1.8,1.99,2.35,2.16,1.89,2.23,1.15,2.34,1.48,1.89,1.66,1.61,2.35,1.86,2.1,1.99,2.14
+Risk & Capital Strength,Outcome,Non-performing Loans (%),Corporate,Latvia,%,2.0,2.42,2.28,2.02,1.81,2.21,2.12,2.27,2.19,2.31,1.84,2.4,2.06,2.62,1.79,2.52,2.06,1.8,1.85,1.9,2.13,2.16,1.83,1.99,2.64
+Risk & Capital Strength,Outcome,Non-performing Loans (%),Corporate,Lithuania,%,2.0,2.52,2.13,2.01,2.04,2.18,1.69,1.92,1.5,2.12,2.19,1.86,2.47,1.63,1.56,2.07,2.31,2.51,1.86,2.32,1.99,1.95,2.27,2.2,1.53
 Risk & Capital Strength,Outcome,Non-performing Loans (%),Finance,Estonia,%,2.0,2.02,1.62,2.3,1.85,1.53,1.87,2.45,2.26,1.9,1.9,1.9,2.62,2.11,2.13,2.31,2.07,1.92,1.94,1.98,1.99,2.22,2.02,2.22,1.98
 Risk & Capital Strength,Outcome,Non-performing Loans (%),Finance,Group total,%,2.0,1.95,2.0,1.67,1.57,2.48,1.75,1.7,1.35,1.81,1.6,2.49,2.3,1.79,2.68,2.29,1.9,1.25,2.69,1.58,1.51,2.31,2.73,2.42,2.17
 Risk & Capital Strength,Outcome,Non-performing Loans (%),Finance,Latvia,%,2.0,2.02,1.4,2.27,2.1,2.3,1.13,2.63,1.96,2.33,1.69,2.18,1.68,1.81,2.57,1.94,2.07,2.26,2.15,2.05,2.11,2.72,1.98,2.06,2.32
