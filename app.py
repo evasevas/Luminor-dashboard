@@ -943,11 +943,20 @@ def render_kpi_card(
                     ].sort_values('period')
                     
                     if not market_data.empty and len(market_data) >= 1:
+                        # Filter out NaN values
+                        market_data = market_data[market_data['value'].notna()]
+                        
+                        if market_data.empty:
+                            continue
+                        
                         # If "All" segments, aggregate across divisions for latest period
                         if segment == "All":
                             latest_period = market_data['period'].max()
                             latest_period_data = market_data[market_data['period'] == latest_period]
-                            latest_val = latest_period_data['value'].mean()  # Average across divisions
+                            if not latest_period_data.empty:
+                                latest_val = latest_period_data['value'].mean()  # Average across divisions
+                            else:
+                                continue
                         else:
                             latest_val = market_data['value'].tolist()[-1]
                         
@@ -961,6 +970,8 @@ def render_kpi_card(
                 # Create mini bar chart if we have data
                 if market_breakdown:
                     breakdown_df = pd.DataFrame(market_breakdown)
+                    # Ensure no duplicates (should only have one row per market)
+                    breakdown_df = breakdown_df.drop_duplicates(subset=['Market'], keep='last')
                     
                     bar_chart = alt.Chart(breakdown_df).mark_bar().encode(
                         x=alt.X('Value:Q', 
