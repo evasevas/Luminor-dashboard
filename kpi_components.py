@@ -67,12 +67,25 @@ def combined_bar_line(
         width={'band': 0.7}
     ).encode(
         x=alt.X('period:T', 
-                axis=alt.Axis(title=None, format='%b %y', labelAngle=-45, labelFontSize=10),
+                axis=alt.Axis(
+                    title=None, 
+                    format='%b %y', 
+                    labelAngle=-45, 
+                    labelFontSize=9,
+                    labelPadding=5
+                ),
                 title=None),
         y=alt.Y('value:Q', 
-                axis=alt.Axis(title=f'Value ({unit_value})', titleColor='#5C2D91', labelColor='#5C2D91'),
+                axis=alt.Axis(
+                    title=f'{unit_value}',
+                    titleColor='#5C2D91', 
+                    labelColor='#5C2D91',
+                    titleFontSize=10,
+                    labelFontSize=9,
+                    titlePadding=5
+                ),
                 scale=alt.Scale(domain=[value_min, value_max]),
-                title=f'Value ({unit_value})'),
+                title=f'{unit_value}'),
         tooltip=[
             alt.Tooltip('period:T', title='Period', format='%Y-%m'),
             alt.Tooltip('value:Q', title=value_col, format='.2f'),
@@ -119,13 +132,18 @@ def combined_bar_line(
             x=alt.X('period:T', title=None),
             y=alt.Y('growth_pct:Q',
                     axis=alt.Axis(
-                        title=f'{growth_basis} Growth (%)',
+                        title=f'{growth_basis} %',
                         titleColor='#FF6B9D',
                         labelColor='#FF6B9D',
-                        orient='right'
+                        orient='right',
+                        titleFontSize=10,
+                        labelFontSize=9,
+                        titlePadding=5,
+                        labelPadding=5,
+                        offset=5
                     ),
                     scale=alt.Scale(domain=[growth_min, growth_max]),
-                    title=f'{growth_basis} Growth (%)'),
+                    title=f'{growth_basis} %'),
             tooltip=[
                 alt.Tooltip('period:T', title='Period', format='%Y-%m'),
                 alt.Tooltip('value:Q', title=value_col, format='.2f'),
@@ -160,16 +178,20 @@ def combined_bar_line(
         y='independent'
     ).properties(
         height=180,
-        width='container'
+        width='container',
+        padding={'left': 5, 'right': 15, 'top': 10, 'bottom': 5}
     ).configure_view(
         strokeWidth=0,
         fill='transparent'
     ).configure(
-        background='transparent'
+        background='transparent',
+        padding=10
     ).configure_axis(
         grid=True,
         gridColor='#E5E1EB',
-        gridOpacity=0.3
+        gridOpacity=0.3,
+        labelLimit=100,
+        titleLimit=150
     )
     
     return chart

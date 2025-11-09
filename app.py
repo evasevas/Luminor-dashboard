@@ -418,12 +418,16 @@ def load_data() -> pd.DataFrame:
     for (cat, typ, metric, div, market, unit, target, period), group in df_long.groupby(
         ['Category', 'Type', 'Metric', 'Division', 'Market', 'Unit', 'Target_2025', 'period_q']
     ):
+        # Sort by period to get last value properly
+        group_sorted = group.sort_values('period')
+        
         if unit in ['€bn', '€m', 'ratio']:
             # Use last available value in quarter (end-of-quarter balance)
-            value = group['value'].dropna().iloc[-1] if not group['value'].dropna().empty else None
+            non_null = group_sorted['value'].dropna()
+            value = non_null.iloc[-1] if len(non_null) > 0 else None
         else:
             # Use mean for percentages and flow metrics
-            value = group['value'].mean()
+            value = group_sorted['value'].mean()
         
         df_quarterly_list.append({
             'Category': cat,
