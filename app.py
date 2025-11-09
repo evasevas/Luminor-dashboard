@@ -10,7 +10,6 @@ from pathlib import Path
 from typing import List, Dict, Any, Optional, Tuple
 import altair as alt
 from datetime import datetime
-from kpi_components import combined_bar_line
 
 # Page configuration
 st.set_page_config(
@@ -802,53 +801,28 @@ def render_kpi_card(
         header_html += '</div>'
         st.markdown(header_html, unsafe_allow_html=True)
         
-        # Display hero value with inline growth chip for absolute metrics (€bn, €m)
-        if unit in ['€bn', '€m'] and len(filtered_non_null) >= 2:
-            # Calculate growth from absolute values
+        # Display hero value
+        st.markdown(f'<div class="kpi-value-section"><span class="kpi-value">{formatted_val}</span><span class="kpi-unit">{formatted_unit}</span></div>', unsafe_allow_html=True)
+        
+        # Display delta chips with arrows
+        delta_chips_display = []
+        if len(filtered_non_null) >= 2:
             previous = filtered_non_null.iloc[-2]
-            prev_val = previous['value']
-            growth = ((value - prev_val) / prev_val) * 100 if prev_val else None
-            
-            if growth is not None:
-                sign = "+" if growth >= 0 else ""
-                chip_color = "#007A4D" if growth >= 0 else "#C73B3B"
-                chip_bg = "#E6F4EF" if growth >= 0 else "#FDEEF0"
-                arrow = "↑" if growth > 0 else "↓" if growth < 0 else "→"
-                
-                st.markdown(
-                    f'<div class="kpi-value-section">'
-                    f'<span class="kpi-value">{formatted_val}</span>'
-                    f'<span class="kpi-unit">{formatted_unit}</span>'
-                    f'<span style="background: {chip_bg}; color: {chip_color}; padding: 4px 10px; border-radius: 12px; font-size: 13px; font-weight: 700; margin-left: 12px; border: 1px solid {chip_color};">'
-                    f'{arrow} {sign}{abs(growth):.1f}% QoQ</span>'
-                    f'</div>', 
-                    unsafe_allow_html=True
-                )
-            else:
-                st.markdown(f'<div class="kpi-value-section"><span class="kpi-value">{formatted_val}</span><span class="kpi-unit">{formatted_unit}</span></div>', unsafe_allow_html=True)
-        else:
-            # Regular display for percentage metrics
-            st.markdown(f'<div class="kpi-value-section"><span class="kpi-value">{formatted_val}</span><span class="kpi-unit">{formatted_unit}</span></div>', unsafe_allow_html=True)
-            
-            # Display delta chips with arrows (only for % metrics)
-            delta_chips_display = []
-            if len(filtered_non_null) >= 2:
-                previous = filtered_non_null.iloc[-2]
-                _, delta_str, arrow, delta_class = calculate_delta(value, previous['value'], is_percentage)
-                chip_color = "#E6F4EF" if "positive" in delta_class else "#FDEEF0" if "negative" in delta_class else "#E5E1EB"
-                chip_text_color = "#007A4D" if "positive" in delta_class else "#C73B3B" if "negative" in delta_class else "#5C2D91"
-                chip_border = "#007A4D" if "positive" in delta_class else "#C73B3B" if "negative" in delta_class else "#8E65A9"
-                delta_chips_display.append(f'<span style="background: {chip_color}; color: {chip_text_color}; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-right: 8px; border: 1px solid {chip_border}; display: inline-flex; align-items: center; gap: 4px;"><span>{arrow}</span><span>{delta_str} QoQ</span></span>')
-            
-            if target:
-                _, target_delta_str, arrow, target_class = calculate_target_delta(value, target, is_percentage, lower_is_better)
-                chip_color = "#E6F4EF" if "above-target" in target_class else "#FDEEF0"
-                chip_text_color = "#007A4D" if "above-target" in target_class else "#C73B3B"
-                chip_border = "#007A4D" if "above-target" in target_class else "#C73B3B"
-                delta_chips_display.append(f'<span style="background: {chip_color}; color: {chip_text_color}; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; border: 1px solid {chip_border};">{target_delta_str}</span>')
-            
-            if delta_chips_display:
-                st.markdown(f'<div style="margin-bottom: 16px;">{"".join(delta_chips_display)}</div>', unsafe_allow_html=True)
+            _, delta_str, arrow, delta_class = calculate_delta(value, previous['value'], is_percentage)
+            chip_color = "#E6F4EF" if "positive" in delta_class else "#FDEEF0" if "negative" in delta_class else "#E5E1EB"
+            chip_text_color = "#007A4D" if "positive" in delta_class else "#C73B3B" if "negative" in delta_class else "#5C2D91"
+            chip_border = "#007A4D" if "positive" in delta_class else "#C73B3B" if "negative" in delta_class else "#8E65A9"
+            delta_chips_display.append(f'<span style="background: {chip_color}; color: {chip_text_color}; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-right: 8px; border: 1px solid {chip_border}; display: inline-flex; align-items: center; gap: 4px;"><span>{arrow}</span><span>{delta_str} QoQ</span></span>')
+        
+        if target:
+            _, target_delta_str, arrow, target_class = calculate_target_delta(value, target, is_percentage, lower_is_better)
+            chip_color = "#E6F4EF" if "above-target" in target_class else "#FDEEF0"
+            chip_text_color = "#007A4D" if "above-target" in target_class else "#C73B3B"
+            chip_border = "#007A4D" if "above-target" in target_class else "#C73B3B"
+            delta_chips_display.append(f'<span style="background: {chip_color}; color: {chip_text_color}; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; border: 1px solid {chip_border};">{target_delta_str}</span>')
+        
+        if delta_chips_display:
+            st.markdown(f'<div style="margin-bottom: 16px;">{"".join(delta_chips_display)}</div>', unsafe_allow_html=True)
         
         # Display sparklines - main Group total + individual markets
         if len(filtered_non_null) >= 2:
@@ -860,38 +834,16 @@ def render_kpi_card(
             ].sort_values('period')
             
             if not baltic_data.empty and len(baltic_data) >= 2:
-                # For €bn and €m metrics, use combined bar+line chart
-                if unit in ['€bn', '€m']:
-                    # Get growth basis from session state
-                    growth_basis = st.session_state.get("growth_basis", "QoQ")
-                    
-                    # Prepare dataframe with datetime period
-                    chart_data = baltic_data.copy()
-                    chart_data['period'] = pd.to_datetime(chart_data['period'])
-                    
-                    # Take last 12 months for better visibility
-                    chart_data = chart_data.tail(12)
-                    
-                    combined_chart = combined_bar_line(
-                        df_metric=chart_data,
-                        value_col=metric_name,
-                        unit_value=unit,
-                        growth_basis=growth_basis,
-                        target_value=float(target) if target and pd.notna(target) else None
-                    )
-                    st.altair_chart(combined_chart, use_container_width=True, 
-                                   key=f"{metric_name}_Baltic_{segment}_combined")
-                else:
-                    # For % metrics, use regular sparkline
-                    values = baltic_data['value'].tolist()
-                    periods = baltic_data['period'].tolist()
-                    sparkline_fig = create_sparkline(
-                        values, periods, target, lower_is_better, 
-                        formatted_unit if formatted_unit else unit, 
-                        metric_name, height=80, show_label=True
-                    )
-                    st.altair_chart(sparkline_fig, use_container_width=True, 
-                                   key=f"{metric_name}_Baltic_{segment}")
+                # Use sparkline for all metrics
+                values = baltic_data['value'].tolist()
+                periods = baltic_data['period'].tolist()
+                sparkline_fig = create_sparkline(
+                    values, periods, target, lower_is_better, 
+                    formatted_unit if formatted_unit else unit, 
+                    metric_name, height=80, show_label=True
+                )
+                st.altair_chart(sparkline_fig, use_container_width=True, 
+                               key=f"{metric_name}_Baltic_{segment}")
                 
                 # Market breakdown section
                 st.markdown('<div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #E5E1EB;"><div style="font-size: 11px; color: #8E65A9; font-weight: 600; margin-bottom: 8px;">MARKET BREAKDOWN</div></div>', unsafe_allow_html=True)
@@ -1062,15 +1014,15 @@ def get_metrics_by_category(
         if pd.notna(category):
             all_metrics = filtered[filtered['Category'] == category]['metric'].unique().tolist()
             
-            # Filter out redundant growth % metrics if we have the absolute value version
+            # Filter out absolute value metrics (€bn, €m) - only show growth %
             metrics = []
             for metric in all_metrics:
-                # Check if this is a growth % metric that has a corresponding absolute metric
-                if metric in ['Loans to Customers (%)', 'Deposits from Customers (%)', 'Fee Income Growth (%)']:
-                    # Check if the absolute version exists
-                    abs_metric = metric.replace(' (%)', ' (€bn)').replace(' Growth (%)', ' (€m)')
-                    if abs_metric in all_metrics:
-                        # Skip the % version, we'll show growth inline with absolute value
+                # Get unit for this metric
+                metric_data = filtered[filtered['metric'] == metric]
+                if not metric_data.empty:
+                    unit = metric_data.iloc[0]['unit']
+                    # Skip metrics with €bn or €m units
+                    if unit in ['€bn', '€m']:
                         continue
                 metrics.append(metric)
             
@@ -1153,7 +1105,7 @@ def main():
         return
     
     # Filters row
-    c1, c2, c3, c4 = st.columns([1, 1, 0.6, 0.3])
+    c1, c2, c3 = st.columns([1, 1, 0.3])
     
     with c1:
         segment = c1.selectbox(
@@ -1172,16 +1124,7 @@ def main():
         )
     
     with c3:
-        growth_basis = c3.radio(
-            "Growth Basis",
-            ["QoQ", "MoM"],
-            horizontal=True,
-            index=0,
-            key="growth_basis"
-        )
-    
-    with c4:
-        if c4.button("↺ Refresh", use_container_width=True):
+        if c3.button("↺ Refresh", use_container_width=True):
             st.rerun()
     
     market = "Baltic"  # Always use Baltic for main display
