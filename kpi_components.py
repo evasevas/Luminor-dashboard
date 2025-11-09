@@ -64,7 +64,7 @@ def combined_bar_line(
     bars = alt.Chart(df).mark_bar(
         color='#5C2D91',
         opacity=0.7,
-        width=alt.BandwidthValue(12)
+        width={'band': 0.7}
     ).encode(
         x=alt.X('period:T', 
                 axis=alt.Axis(title=None, format='%b %y', labelAngle=-45, labelFontSize=10),
