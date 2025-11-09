@@ -393,7 +393,7 @@ def load_data() -> pd.DataFrame:
     # Load CSV
     df = pd.read_csv(csv_path)
     
-    # Transform to long format
+    # Transform to long format (keep monthly, no aggregation)
     # Melt the monthly columns
     month_cols = [col for col in df.columns if col.startswith('2024-') or col.startswith('2025-')]
     
@@ -404,53 +404,15 @@ def load_data() -> pd.DataFrame:
         value_name='value'
     )
     
-    # Convert period to quarter format for grouping
-    df_long['year'] = df_long['period'].str[:4]
-    df_long['month'] = df_long['period'].str[5:].astype(int)
-    df_long['quarter'] = df_long['month'].apply(lambda m: f"Q{(m-1)//3 + 1}")
-    df_long['period_q'] = df_long['year'] + '-' + df_long['quarter']
-    
-    # Group by quarter - use last value for balance sheet items (€bn, €m), mean for flow items (%)
-    # For balance sheet items (stocks), we want end-of-period value, not average
-    df_quarterly_list = []
-    
-    for (cat, typ, metric, div, market, unit, target, period), group in df_long.groupby(
-        ['Category', 'Type', 'Metric', 'Division', 'Market', 'Unit', 'Target_2025', 'period_q']
-    ):
-        # Sort by period to get last value properly
-        group_sorted = group.sort_values('period')
-        
-        if unit in ['€bn', '€m', 'ratio']:
-            # Use last available value in quarter (end-of-quarter balance)
-            non_null = group_sorted['value'].dropna()
-            value = non_null.iloc[-1] if len(non_null) > 0 else None
-        else:
-            # Use mean for percentages and flow metrics
-            value = group_sorted['value'].mean()
-        
-        df_quarterly_list.append({
-            'Category': cat,
-            'Type': typ,
-            'Metric': metric,
-            'Division': div,
-            'Market': market,
-            'Unit': unit,
-            'Target_2025': target,
-            'period_q': period,
-            'value': value
-        })
-    
-    df_quarterly = pd.DataFrame(df_quarterly_list)
-    
     # Rename columns to match expected format
-    df_quarterly = df_quarterly.rename(columns={
+    df_long = df_long.rename(columns={
         'Division': 'segment',
         'Market': 'market',
         'Metric': 'metric',
         'Type': 'type',
-        'period_q': 'period',
         'Unit': 'unit',
-        'Target_2025': 'target'
+        'Target_2025': 'target',
+        'Category': 'Category'
     })
     
     # Map market names
@@ -460,9 +422,17 @@ def load_data() -> pd.DataFrame:
         'Lithuania': 'LT',
         'Group total': 'Baltic'
     }
-    df_quarterly['market'] = df_quarterly['market'].map(market_map)
+    df_long['market'] = df_long['market'].map(market_map)
     
-    return df_quarterly
+    # Fill missing values with forward fill (carry last known value forward)
+    # Group by metric, segment, market and forward fill
+    df_long = df_long.sort_values(['metric', 'segment', 'market', 'period'])
+    df_long['value'] = df_long.groupby(['metric', 'segment', 'market'])['value'].ffill()
+    
+    # Also try backward fill for any remaining NaN at the start
+    df_long['value'] = df_long.groupby(['metric', 'segment', 'market'])['value'].bfill()
+    
+    return df_long
 
 
 def create_sparkline(values: List[float], periods: List[str], target: Optional[float] = None, 
@@ -816,7 +786,7 @@ def render_kpi_card(
             chip_color = "#E6F4EF" if "positive" in delta_class else "#FDEEF0" if "negative" in delta_class else "#E5E1EB"
             chip_text_color = "#007A4D" if "positive" in delta_class else "#C73B3B" if "negative" in delta_class else "#5C2D91"
             chip_border = "#007A4D" if "positive" in delta_class else "#C73B3B" if "negative" in delta_class else "#8E65A9"
-            delta_chips_display.append(f'<span style="background: {chip_color}; color: {chip_text_color}; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-right: 8px; border: 1px solid {chip_border}; display: inline-flex; align-items: center; gap: 4px;"><span>{arrow}</span><span>{delta_str} QoQ</span></span>')
+            delta_chips_display.append(f'<span style="background: {chip_color}; color: {chip_text_color}; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-right: 8px; border: 1px solid {chip_border}; display: inline-flex; align-items: center; gap: 4px;"><span>{arrow}</span><span>{delta_str} MoM</span></span>')
         
         if target:
             _, target_delta_str, arrow, target_class = calculate_target_delta(value, target, is_percentage, lower_is_better)
@@ -1143,7 +1113,7 @@ def main():
     
     # Footer
     st.markdown("---")
-    st.caption("**Luminor Bank AS (consolidated)** | Data: 2024-2025 | Quarterly aggregates from monthly data")
+    st.caption("**Luminor Bank AS (consolidated)** | Data: 2024-2025 | Monthly data with forward-filled missing values")
 
 
 if __name__ == "__main__":
