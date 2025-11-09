@@ -432,6 +432,12 @@ def load_data() -> pd.DataFrame:
     # Also try backward fill for any remaining NaN at the start
     df_long['value'] = df_long.groupby(['metric', 'segment', 'market'])['value'].bfill()
     
+    # Remove duplicates - keep last occurrence for each metric/segment/market/period combination
+    df_long = df_long.drop_duplicates(
+        subset=['metric', 'segment', 'market', 'period', 'Category', 'type', 'unit'],
+        keep='last'
+    )
+    
     return df_long
 
 
