@@ -453,6 +453,16 @@ def create_sparkline(values: List[float], periods: List[str], target: Optional[f
         'index': range(len(values))
     })
     
+    # Add formatted value with unit for tooltip
+    if unit == '%':
+        df['value_formatted'] = df['value'].apply(lambda x: f"{x:.1f}%")
+    elif unit == '€bn':
+        df['value_formatted'] = df['value'].apply(lambda x: f"€{x:.1f} bn")
+    elif unit == '€m':
+        df['value_formatted'] = df['value'].apply(lambda x: f"€{x:.1f} m")
+    else:
+        df['value_formatted'] = df['value'].apply(lambda x: f"{x:.1f}")
+    
     # Determine y-axis domain
     min_val = min(values)
     max_val = max(values)
@@ -506,7 +516,7 @@ def create_sparkline(values: List[float], periods: List[str], target: Optional[f
                 scale=alt.Scale(domain=[y_min, y_max])),
         tooltip=[
             alt.Tooltip('period:N', title='Period'),
-            alt.Tooltip('value:Q', title=metric_name, format='.1f')
+            alt.Tooltip('value_formatted:N', title='Value')
         ]
     )
     
