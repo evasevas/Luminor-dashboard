@@ -772,8 +772,17 @@ def render_kpi_card(
             st.markdown("---")
             return
         
-        # Get latest value and unit
-        latest = filtered.iloc[-1]
+        # Get latest non-null value and unit
+        # Filter out rows with NaN values
+        filtered_non_null = filtered[filtered['value'].notna()]
+        
+        if filtered_non_null.empty:
+            st.markdown(f"**{metric_name}**")
+            st.markdown("### —")
+            st.markdown("---")
+            return
+        
+        latest = filtered_non_null.iloc[-1]
         value = latest['value']
         unit = latest['unit']
         formatted_val, formatted_unit = format_number(value, unit)
@@ -794,9 +803,9 @@ def render_kpi_card(
         st.markdown(header_html, unsafe_allow_html=True)
         
         # Display hero value with inline growth chip for absolute metrics (€bn, €m)
-        if unit in ['€bn', '€m'] and len(filtered) >= 2:
+        if unit in ['€bn', '€m'] and len(filtered_non_null) >= 2:
             # Calculate growth from absolute values
-            previous = filtered.iloc[-2]
+            previous = filtered_non_null.iloc[-2]
             prev_val = previous['value']
             growth = ((value - prev_val) / prev_val) * 100 if prev_val else None
             
@@ -823,8 +832,8 @@ def render_kpi_card(
             
             # Display delta chips with arrows (only for % metrics)
             delta_chips_display = []
-            if len(filtered) >= 2:
-                previous = filtered.iloc[-2]
+            if len(filtered_non_null) >= 2:
+                previous = filtered_non_null.iloc[-2]
                 _, delta_str, arrow, delta_class = calculate_delta(value, previous['value'], is_percentage)
                 chip_color = "#E6F4EF" if "positive" in delta_class else "#FDEEF0" if "negative" in delta_class else "#E5E1EB"
                 chip_text_color = "#007A4D" if "positive" in delta_class else "#C73B3B" if "negative" in delta_class else "#5C2D91"
@@ -842,7 +851,7 @@ def render_kpi_card(
                 st.markdown(f'<div style="margin-bottom: 16px;">{"".join(delta_chips_display)}</div>', unsafe_allow_html=True)
         
         # Display sparklines - main Group total + individual markets
-        if len(filtered) >= 2:
+        if len(filtered_non_null) >= 2:
             # Main sparkline for Group total (Baltic)
             baltic_data = data[
                 (data['metric'] == metric_name) &

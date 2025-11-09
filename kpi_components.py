@@ -64,7 +64,7 @@ def combined_bar_line(
     bars = alt.Chart(df).mark_bar(
         color='#5C2D91',
         opacity=0.7,
-        width={'band': 0.7}
+        width={'band': 0.6}
     ).encode(
         x=alt.X('period:T', 
                 axis=alt.Axis(
@@ -138,9 +138,9 @@ def combined_bar_line(
                         orient='right',
                         titleFontSize=10,
                         labelFontSize=9,
-                        titlePadding=5,
-                        labelPadding=5,
-                        offset=5
+                        titlePadding=8,
+                        labelPadding=8,
+                        offset=10
                     ),
                     scale=alt.Scale(domain=[growth_min, growth_max]),
                     title=f'{growth_basis} %'),
@@ -179,19 +179,19 @@ def combined_bar_line(
     ).properties(
         height=180,
         width='container',
-        padding={'left': 5, 'right': 15, 'top': 10, 'bottom': 5}
+        padding={'left': 10, 'right': 35, 'top': 10, 'bottom': 5}
     ).configure_view(
         strokeWidth=0,
         fill='transparent'
     ).configure(
         background='transparent',
-        padding=10
+        padding={'left': 10, 'right': 20, 'top': 10, 'bottom': 10}
     ).configure_axis(
         grid=True,
         gridColor='#E5E1EB',
         gridOpacity=0.3,
-        labelLimit=100,
-        titleLimit=150
+        labelLimit=80,
+        titleLimit=120
     )
     
     return chart
