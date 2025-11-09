@@ -477,11 +477,12 @@ def create_sparkline(values: List[float], periods: List[str], target: Optional[f
                     title=None,
                     labelColor='#8E65A9',
                     labelFontSize=9,
-                    labelAngle=0,
+                    labelAngle=-45,
                     labelPadding=8,
                     tickColor='#E5E1EB',
                     tickSize=3,
-                    labelOverlap='greedy'
+                    labelOverlap='parity',
+                    labelExpr="datum.value.slice(5) == '01' || datum.value.slice(5) == '04' || datum.value.slice(5) == '07' || datum.value.slice(5) == '10' ? datum.value : ''"
                 )),
         y=alt.Y('value:Q', 
                 axis=alt.Axis(
