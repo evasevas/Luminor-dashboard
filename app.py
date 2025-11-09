@@ -861,7 +861,7 @@ def render_kpi_card(
         header_html = f'<div class="kpi-header"><div class="kpi-title">{metric_name}</div>'
         if target:
             formatted_target, _ = format_number(target, unit)
-            header_html += f'<div class="kpi-target-badge">Target {formatted_target}{formatted_unit}</div>'
+            header_html += f'<div class="kpi-target-badge">Target {formatted_target}{formatted_unit} vs 2024 EY baseline</div>'
         header_html += '</div>'
         st.markdown(header_html, unsafe_allow_html=True)
         
@@ -893,7 +893,7 @@ def render_kpi_card(
             chip_color = "#E6F4EF" if "above-target" in target_class else "#FDEEF0"
             chip_text_color = "#007A4D" if "above-target" in target_class else "#C73B3B"
             chip_border = "#007A4D" if "above-target" in target_class else "#C73B3B"
-            delta_chips_display.append(f'<span style="background: {chip_color}; color: {chip_text_color}; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; border: 1px solid {chip_border};">{target_delta_str} vs 2024 EY baseline</span>')
+            delta_chips_display.append(f'<span style="background: {chip_color}; color: {chip_text_color}; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; border: 1px solid {chip_border};">{target_delta_str}</span>')
         
         if delta_chips_display:
             st.markdown(f'<div style="margin-bottom: 16px;">{"".join(delta_chips_display)}</div>', unsafe_allow_html=True)
