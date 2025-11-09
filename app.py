@@ -867,11 +867,11 @@ def render_kpi_card(
         
         # Display hero value with net number if available
         if net_value_str:
-            # Show net value prominently, with percentage as secondary
+            # Show net value prominently, with percentage as secondary (without % symbol)
             st.markdown(
                 f'<div class="kpi-value-section">'
                 f'<span class="kpi-value">{net_value_str}</span>'
-                f'<span class="kpi-unit" style="color: #8E65A9; font-size: 1.2rem; margin-left: 12px;">({formatted_val}{formatted_unit})</span>'
+                f'<span class="kpi-unit" style="color: #8E65A9; font-size: 1.2rem; margin-left: 12px;">({formatted_val})</span>'
                 f'</div>', 
                 unsafe_allow_html=True
             )
