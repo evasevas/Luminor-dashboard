@@ -401,11 +401,33 @@ def load_data() -> pd.DataFrame:
     df_long['quarter'] = df_long['month'].apply(lambda m: f"Q{(m-1)//3 + 1}")
     df_long['period_q'] = df_long['year'] + '-' + df_long['quarter']
     
-    # Group by quarter and take mean
-    df_quarterly = df_long.groupby(
-        ['Category', 'Type', 'Metric', 'Division', 'Market', 'Unit', 'Target_2025', 'period_q'],
-        as_index=False
-    )['value'].mean()
+    # Group by quarter - use last value for balance sheet items (€bn, €m), mean for flow items (%)
+    # For balance sheet items (stocks), we want end-of-period value, not average
+    df_quarterly_list = []
+    
+    for (cat, typ, metric, div, market, unit, target, period), group in df_long.groupby(
+        ['Category', 'Type', 'Metric', 'Division', 'Market', 'Unit', 'Target_2025', 'period_q']
+    ):
+        if unit in ['€bn', '€m', 'ratio']:
+            # Use last available value in quarter (end-of-quarter balance)
+            value = group['value'].dropna().iloc[-1] if not group['value'].dropna().empty else None
+        else:
+            # Use mean for percentages and flow metrics
+            value = group['value'].mean()
+        
+        df_quarterly_list.append({
+            'Category': cat,
+            'Type': typ,
+            'Metric': metric,
+            'Division': div,
+            'Market': market,
+            'Unit': unit,
+            'Target_2025': target,
+            'period_q': period,
+            'value': value
+        })
+    
+    df_quarterly = pd.DataFrame(df_quarterly_list)
     
     # Rename columns to match expected format
     df_quarterly = df_quarterly.rename(columns={
