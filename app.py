@@ -500,12 +500,13 @@ def create_sparkline(values: List[float], periods: List[str], target: Optional[f
                     tickSize=3,
                     gridColor='#E5E1EB',
                     gridOpacity=0.3,
-                    format='.1f'
+                    format='.1f',
+                    labelExpr="format(datum.value, '.1f') + '%'" if unit == '%' else None
                 ),
                 scale=alt.Scale(domain=[y_min, y_max])),
         tooltip=[
             alt.Tooltip('period:N', title='Period'),
-            alt.Tooltip('value:Q', title='Value', format='.1f')
+            alt.Tooltip('value:Q', title=metric_name, format='.1f')
         ]
     )
     
