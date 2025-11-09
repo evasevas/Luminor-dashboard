@@ -838,6 +838,17 @@ def render_kpi_card(
                 ((data['segment'] == segment) if segment != "All" else True)
             ].sort_values('period')
             
+            # If "All" segments, aggregate across divisions
+            if segment == "All" and not baltic_data.empty:
+                agg_data = []
+                for period in baltic_data['period'].unique():
+                    period_data = baltic_data[baltic_data['period'] == period]
+                    agg_data.append({
+                        'period': period,
+                        'value': period_data['value'].mean()  # Average across divisions
+                    })
+                baltic_data = pd.DataFrame(agg_data).sort_values('period')
+            
             if not baltic_data.empty and len(baltic_data) >= 2:
                 # Use sparkline for all metrics
                 values = baltic_data['value'].tolist()
@@ -863,7 +874,14 @@ def render_kpi_card(
                     ].sort_values('period')
                     
                     if not market_data.empty and len(market_data) >= 1:
-                        latest_val = market_data['value'].tolist()[-1]
+                        # If "All" segments, aggregate across divisions for latest period
+                        if segment == "All":
+                            latest_period = market_data['period'].max()
+                            latest_period_data = market_data[market_data['period'] == latest_period]
+                            latest_val = latest_period_data['value'].mean()  # Average across divisions
+                        else:
+                            latest_val = market_data['value'].tolist()[-1]
+                        
                         market_breakdown.append({
                             'Market': mkt_label,
                             'Value': latest_val,
