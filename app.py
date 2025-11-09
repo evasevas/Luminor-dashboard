@@ -507,10 +507,11 @@ def create_sparkline(values: List[float], periods: List[str], target: Optional[f
                     title=None,
                     labelColor='#8E65A9',
                     labelFontSize=9,
-                    labelAngle=-45,
-                    labelPadding=5,
+                    labelAngle=0,
+                    labelPadding=8,
                     tickColor='#E5E1EB',
-                    tickSize=3
+                    tickSize=3,
+                    labelOverlap='greedy'
                 )),
         y=alt.Y('value:Q', 
                 axis=alt.Axis(
@@ -638,12 +639,18 @@ def create_sparkline(values: List[float], periods: List[str], target: Optional[f
     chart = alt.layer(*layers).properties(
         width='container',
         height=height,
-        padding={'left': 5, 'right': 5, 'top': 10, 'bottom': 40}
+        padding={'left': 5, 'right': 5, 'top': 10, 'bottom': 50}
+    ).resolve_axis(
+        x='shared',
+        y='shared'
     ).configure_view(
         strokeWidth=0,
         fill='transparent'
     ).configure(
         background='transparent'
+    ).configure_axis(
+        labelFontSize=9,
+        titleFontSize=11
     )
     
     return chart
