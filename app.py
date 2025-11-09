@@ -587,48 +587,21 @@ def create_sparkline(values: List[float], periods: List[str], target: Optional[f
             text=alt.Text('value:Q', format='.1f')
         )
     
-    # Target rule line if target exists
+    # Target rule line if target exists (no band for now to avoid errors)
     target_rule = None
-    target_band = None
     if target:
         target_df = pd.DataFrame({'target': [target]})
         target_rule = alt.Chart(target_df).mark_rule(
             color='#007A4D',
             strokeDash=[5, 5],
             strokeWidth=2,
-            opacity=0.5
+            opacity=0.6
         ).encode(
             y=alt.Y('target:Q', axis=None)
-        )
-        
-        # Target band (success zone)
-        if lower_is_better:
-            # Good zone below target
-            band_df = pd.DataFrame({
-                'y1': [y_min],
-                'y2': [target]
-            })
-        else:
-            # Good zone above target
-            band_df = pd.DataFrame({
-                'y1': [target],
-                'y2': [y_max]
-            })
-        
-        target_band = alt.Chart(band_df).mark_rect(
-            color='#007A4D',
-            opacity=0.08
-        ).encode(
-            x=alt.value(0),
-            x2=alt.value('width'),
-            y=alt.Y('y1:Q', axis=None),
-            y2=alt.Y2('y2:Q')
         )
     
     # Layer all elements
     layers = []
-    if target_band:
-        layers.append(target_band)
     if target_rule:
         layers.append(target_rule)
     layers.append(area)  # Add gradient area first
