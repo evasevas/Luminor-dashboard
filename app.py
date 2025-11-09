@@ -798,6 +798,44 @@ def render_kpi_card(
         # Get target info
         target = latest.get('target') if 'target' in latest and pd.notna(latest.get('target')) else None
         
+        # Try to fetch net numbers (€bn or €m) for percentage metrics
+        net_value_str = None
+        if is_percentage and unit == "%":
+            # Look for corresponding €bn or €m metric
+            net_data = None
+            if segment == "All":
+                net_data = data[
+                    (data['metric'] == metric_name) & 
+                    (data['market'] == market) &
+                    (data['unit'].isin(['€bn', '€m']))
+                ].copy()
+                
+                # Aggregate if multiple divisions
+                if not net_data.empty:
+                    period = latest['period']
+                    period_data = net_data[net_data['period'] == period]
+                    if not period_data.empty:
+                        net_value = period_data['value'].mean()
+                        net_unit = period_data['unit'].iloc[0]
+                        net_formatted, net_unit_formatted = format_number(net_value, net_unit)
+                        net_value_str = f"{net_formatted}{net_unit_formatted}"
+            else:
+                net_data = data[
+                    (data['metric'] == metric_name) & 
+                    (data['segment'] == segment) &
+                    (data['market'] == market) &
+                    (data['unit'].isin(['€bn', '€m']))
+                ]
+                
+                if not net_data.empty:
+                    net_data = net_data.sort_values('period')
+                    net_latest = net_data[net_data['value'].notna()].iloc[-1] if len(net_data[net_data['value'].notna()]) > 0 else None
+                    if net_latest is not None:
+                        net_value = net_latest['value']
+                        net_unit = net_latest['unit']
+                        net_formatted, net_unit_formatted = format_number(net_value, net_unit)
+                        net_value_str = f"{net_formatted}{net_unit_formatted}"
+        
         # Build header with title and target badge
         header_html = f'<div class="kpi-header"><div class="kpi-title">{metric_name}</div>'
         if target:
@@ -806,8 +844,19 @@ def render_kpi_card(
         header_html += '</div>'
         st.markdown(header_html, unsafe_allow_html=True)
         
-        # Display hero value
-        st.markdown(f'<div class="kpi-value-section"><span class="kpi-value">{formatted_val}</span><span class="kpi-unit">{formatted_unit}</span></div>', unsafe_allow_html=True)
+        # Display hero value with net number if available
+        if net_value_str:
+            # Show net value prominently, with percentage as secondary
+            st.markdown(
+                f'<div class="kpi-value-section">'
+                f'<span class="kpi-value">{net_value_str}</span>'
+                f'<span class="kpi-unit" style="color: #8E65A9; font-size: 1.2rem; margin-left: 12px;">({formatted_val}{formatted_unit})</span>'
+                f'</div>', 
+                unsafe_allow_html=True
+            )
+        else:
+            # Show percentage only
+            st.markdown(f'<div class="kpi-value-section"><span class="kpi-value">{formatted_val}</span><span class="kpi-unit">{formatted_unit}</span></div>', unsafe_allow_html=True)
         
         # Display delta chips with arrows
         delta_chips_display = []
