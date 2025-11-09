@@ -503,7 +503,19 @@ def create_sparkline(values: List[float], periods: List[str], target: Optional[f
         interpolate='monotone'  # Smooth curve
     ).encode(
         x=alt.X('index:Q', axis=None, scale=alt.Scale(domain=[-0.5, len(values)-0.5])),
-        y=alt.Y('value:Q', axis=None, scale=alt.Scale(domain=[y_min, y_max])),
+        y=alt.Y('value:Q', 
+                axis=alt.Axis(
+                    title=None,
+                    labelColor='#8E65A9',
+                    labelFontSize=10,
+                    labelPadding=5,
+                    tickColor='#E5E1EB',
+                    tickSize=3,
+                    gridColor='#E5E1EB',
+                    gridOpacity=0.3,
+                    format='.1f'
+                ),
+                scale=alt.Scale(domain=[y_min, y_max])),
         tooltip=[
             alt.Tooltip('period:N', title='Period'),
             alt.Tooltip('value:Q', title='Value', format='.1f')
