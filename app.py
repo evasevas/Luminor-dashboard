@@ -637,7 +637,8 @@ def create_sparkline(values: List[float], periods: List[str], target: Optional[f
     
     chart = alt.layer(*layers).properties(
         width='container',
-        height=height
+        height=height,
+        padding={'left': 5, 'right': 5, 'top': 10, 'bottom': 40}
     ).configure_view(
         strokeWidth=0,
         fill='transparent'
@@ -861,7 +862,7 @@ def render_kpi_card(
                 sparkline_fig = create_sparkline(
                     values, periods, target, lower_is_better, 
                     formatted_unit if formatted_unit else unit, 
-                    metric_name, height=80, show_label=True
+                    metric_name, height=140, show_label=True
                 )
                 st.altair_chart(sparkline_fig, use_container_width=True, 
                                key=f"{metric_name}_Baltic_{segment}")
@@ -939,7 +940,7 @@ def render_kpi_card(
                 sparkline_fig = create_sparkline(
                     values, periods, target, lower_is_better,
                     formatted_unit if formatted_unit else unit,
-                    metric_name
+                    metric_name, height=140
                 )
                 st.altair_chart(sparkline_fig, use_container_width=True,
                                key=f"{metric_name}_{market}_{segment}")
