@@ -619,7 +619,9 @@ def create_sparkline(values: List[float], periods: List[str], target: Optional[f
             color='#007A4D',
             opacity=0.08
         ).encode(
-            y=alt.Y('y1:Q', axis=None, scale=alt.Scale(domain=[y_min, y_max])),
+            x=alt.value(0),
+            x2=alt.value('width'),
+            y=alt.Y('y1:Q', axis=None),
             y2=alt.Y2('y2:Q')
         )
     
