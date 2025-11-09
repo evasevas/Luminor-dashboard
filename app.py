@@ -367,7 +367,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-@st.cache_data
+@st.cache_data(ttl=60)  # Cache for 60 seconds to allow for quick updates
 def load_data() -> pd.DataFrame:
     """Load data from CSV file"""
     # Try CSV file first
